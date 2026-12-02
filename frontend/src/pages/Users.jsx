@@ -2,9 +2,13 @@ import { useEffect, useState } from 'react';
 import UserCard from '../components/UserCard.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
-import { users } from '../data/users.js';
+import { useUsers } from '../hooks/useUsers.js';
+import { Button } from '../components/ui/Button.jsx';
+import AddUserForm from '../components/AddUserForm.jsx';
 
 export default function Users() {
+    const { data: users, isPending, isError, error, refetch, isFetching } = useUsers();
+
   const [query, setQuery] = useLocalStorage('users-search', '');
   const [width, setWidth] = useState(window.innerWidth);
 
@@ -15,13 +19,16 @@ export default function Users() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  if (isPending) return <p role="status">Loading users…</p>;
+  if (isError) return <p role="alert">Failed: {error.message} <Button onClick={refetch}>Retry</Button></p>;
+
   const q = query.trim().toLowerCase();
-  const filtered = users.filter(
-    (u) =>
-      u.name.toLowerCase().includes(q) ||
-      u.role.toLowerCase().includes(q) ||
-      u.city?.toLowerCase().includes(q),
-  );
+const filtered = users.filter(
+  (u) =>
+    u.name?.toLowerCase().includes(q) ||
+    u.role?.toLowerCase().includes(q) ||
+    u.address?.city?.toLowerCase().includes(q),
+);
 
   return (
     <section className="space-y-6">
@@ -41,6 +48,8 @@ export default function Users() {
         />
       </div>
 
+      {isFetching && <small>Refreshing…</small>}
+            <AddUserForm />   
       {filtered.length === 0 ? (
         <Card>
           <p className="text-sm text-muted">No users match “{query}”.</p>
