@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { Button } from '../components/ui/Button.jsx';
 
 export default function Login() {
   const { login } = useAuth();
@@ -28,7 +29,7 @@ export default function Login() {
             placeholder="you@example.com"
           />
         </label>{' '}
-        <button type="submit">Log in</button>
+        <Button type="submit">Log in</Button>
       </form>
       <p className="muted">Stub login: any email works for now.</p>
     </section>

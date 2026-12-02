@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import { Button } from "./ui/Button.jsx";
 
 export default function Layout() {
   const { theme, toggle } = useTheme();
@@ -26,21 +27,19 @@ export default function Layout() {
           </NavLink>
 
           {user ? (
-            <button onClick={logout} className="rounded-lg border px-3 py-1">
+            <Button onClick={logout}>
               Logout
-            </button>
+            </Button>
           ) : (
             <NavLink to="/login" className="rounded-lg border px-3 py-1">
               Login
             </NavLink>
           )}
 
-          <button
-            onClick={toggle}
-            className="rounded-lg border px-3 py-1 cursor-pointer"
-          >
+          <Button
+            onClick={toggle}>
             {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
-          </button>
+          </Button>
         </nav>
       </header>
       <main className="mx-auto max-w-6xl p-4 md:p-8">
