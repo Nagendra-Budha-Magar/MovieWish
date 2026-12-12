@@ -9,6 +9,10 @@ export default defineConfig({
     tailwindcss(),
     visualizer({ filename: "dist/stats.html", gzipSize: true, open: false }),
   ],
+  preview: {
+    headers: { "Cache-Control": "no-cache" }, // default: HTML revalidates
+  },
+
   build: {
     sourcemap: true,
     chunkSizeWarningLimit: 250,
